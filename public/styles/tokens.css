@@ -1,0 +1,124 @@
+/* Bundled Offline Editorial Fonts (OFL) */
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("../fonts/instrument-serif-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("../fonts/instrument-serif-400-italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/inter-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/inter-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/inter-600.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("../fonts/jetbrains-mono-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("../fonts/jetbrains-mono-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Design Tokens — Japanese Editorial Gallery (Neutral Color-Accurate Paper & Sumi Ink) */
+:root,
+[data-theme="washi"] {
+  --bg-canvas: #f8f6f2;
+  --bg-surface: #f8f6f2;
+  --bg-surface-solid: #fcfbf9;
+  --bg-elevated: #ffffff;
+  --bg-subtle: rgba(20, 19, 17, 0.04);
+  --bg-hover: rgba(20, 19, 17, 0.065);
+
+  --text-primary: #171614;
+  --text-secondary: #494640;
+  --text-muted: #78736a;
+
+  --border-subtle: rgba(23, 22, 20, 0.11);
+  --border-strong: rgba(23, 22, 20, 0.28);
+
+  --accent: #b83b2c;
+  --accent-soft: rgba(184, 59, 44, 0.09);
+  --success: #1b6b4f;
+  --danger: #b42318;
+
+  --shadow-sm: 0 1px 2px rgba(23, 22, 20, 0.05);
+  --shadow-md: 0 12px 28px -14px rgba(23, 22, 20, 0.16);
+  --dot-color: rgba(23, 22, 20, 0.14);
+
+  /* Live Palette Atmosphere Variables (used only when Aurora/Spotlight is toggled on) */
+  --pal-1: #c94a3d;
+  --pal-2: #e5b85b;
+  --pal-3: #2c6f65;
+  --pal-4: #274060;
+
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", Consolas, monospace;
+
+  /* Sharp archival book geometry */
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-theme="ink"] {
+  --bg-canvas: #111110;
+  --bg-surface: #111110;
+  --bg-surface-solid: #171715;
+  --bg-elevated: #1c1c19;
+  --bg-subtle: rgba(247, 245, 240, 0.05);
+  --bg-hover: rgba(247, 245, 240, 0.09);
+
+  --text-primary: #f4f1ea;
+  --text-secondary: #c5c0b6;
+  --text-muted: #8a857b;
+
+  --border-subtle: rgba(244, 241, 234, 0.11);
+  --border-strong: rgba(244, 241, 234, 0.3);
+
+  --accent: #e06d53;
+  --accent-soft: rgba(224, 109, 83, 0.14);
+  --success: #34d399;
+  --danger: #f87171;
+
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 18px 40px -16px rgba(0, 0, 0, 0.65);
+  --dot-color: rgba(244, 241, 234, 0.14);
+}

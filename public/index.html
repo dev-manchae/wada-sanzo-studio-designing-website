@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="washi" data-bg="clean" data-grain="false" data-reduced-motion="false">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Wada Sanzo Studio — Editorial Dictionary of Color Combinations (159 pigments, 348 palettes) for web, graphic design, branding, packaging, fashion, and interior color planning." />
+  <title>Wada Sanzo Studio — Haishoku Sōkan</title>
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="stylesheet" href="./styles/tokens.css" />
+  <link rel="stylesheet" href="./styles/motion.css" />
+  <link rel="stylesheet" href="./styles/app.css" />
+</head>
+<body>
+  <!-- Layer 0: Optional Palette-Reactive Atmosphere (Neutral by default) -->
+  <div class="atmosphere-stage" aria-hidden="true">
+    <div class="atmosphere-aurora"></div>
+    <div class="atmosphere-spotlight"></div>
+    <div class="atmosphere-grain"></div>
+  </div>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </div>
+        <div>
+          <h1 class="brand-title">Wada Sanzo Studio</h1>
+          <p class="brand-sub">Haishoku Sōkan · 1933</p>
+        </div>
+      </div>
+
+      <nav class="segmented" id="primary-nav" role="tablist" aria-label="Primary studio sections">
+        <div class="segmented-thumb" aria-hidden="true"></div>
+        <button type="button" role="tab" data-action="set-tab" data-tab="catalog" aria-selected="true">Combinations</button>
+        <button type="button" role="tab" data-action="set-tab" data-tab="pigments" aria-selected="false">159 Pigments</button>
+        <button type="button" role="tab" data-action="set-tab" data-tab="matcher" aria-selected="false">Color &amp; Photo Match</button>
+        <button type="button" role="tab" data-action="set-tab" data-tab="boards" aria-selected="false">My Boards</button>
+      </nav>
+
+      <div class="topbar-controls">
+        <button type="button" class="btn btn-sm btn-ghost" data-action="surprise-me">Random</button>
+        <button type="button" class="btn btn-sm btn-ghost" id="bg-cycle-btn" title="Cycle background: Clean Neutral / Pigment Aurora / Spotlight Grid">BG: Clean</button>
+        <button type="button" class="btn btn-sm btn-ghost" id="grain-toggle-btn" aria-pressed="false" title="Toggle subtle washi paper grain">Grain</button>
+        <button type="button" class="btn btn-sm btn-ghost" id="motion-toggle-btn" aria-pressed="false" title="Reduce motion">Calm</button>
+        <button type="button" class="btn btn-sm" id="theme-toggle-btn" aria-pressed="false">Ink Dark</button>
+      </div>
+    </header>
+
+    <main class="workspace-grid">
+      <!-- Left Column: Archival Catalog Explorer -->
+      <section class="explorer-pane" aria-label="Color catalog explorer">
+        <div class="filter-bar" id="catalog-filter-bar">
+          <div class="search-toolbar">
+            <div class="search-input-wrap">
+              <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" />
+                <path d="M20 20l-3.5-3.5" />
+              </svg>
+              <input
+                type="search"
+                id="search-input"
+                class="search-input"
+                placeholder="Search pigment, combination #number, or hex..."
+                aria-label="Search combinations or pigments"
+              />
+            </div>
+
+            <div class="filter-selects">
+              <select id="size-select" class="select-control" aria-label="Color count">
+                <option value="all">All Sizes</option>
+                <option value="2">2 Colors</option>
+                <option value="3">3 Colors</option>
+                <option value="4">4 Colors</option>
+              </select>
+
+              <select id="temp-select" class="select-control" aria-label="Color temperature">
+                <option value="all">Temperature</option>
+                <option value="warm">Warm</option>
+                <option value="cool">Cool</option>
+                <option value="balanced">Balanced</option>
+                <option value="neutral">Neutral</option>
+              </select>
+
+              <select id="mood-select" class="select-control" aria-label="Palette mood">
+                <option value="all">All Moods</option>
+                <option value="Airy Pastel">Airy Pastel</option>
+                <option value="Balanced Classic">Balanced Classic</option>
+                <option value="Bold Editorial">Bold Editorial</option>
+                <option value="Wabi-Sabi Earth">Wabi-Sabi Earth</option>
+                <option value="Deep Nocturne">Deep Nocturne</option>
+              </select>
+
+              <select id="sort-select" class="select-control" aria-label="Sort combinations">
+                <option value="id">Book Order</option>
+                <option value="contrast-desc">Contrast ↓</option>
+                <option value="size-desc">4c → 2c</option>
+                <option value="id-desc">Reverse</option>
+              </select>
+
+              <button type="button" class="btn btn-sm" id="aa-only-btn" aria-pressed="false" title="Filter to palettes containing a WCAG AA 4.5:1 pair">
+                AA+
+              </button>
+            </div>
+          </div>
+
+          <div class="chip-row" id="swatch-pills" role="group" aria-label="Swatch family filter"></div>
+        </div>
+
+        <div class="results-meta" id="results-meta" aria-live="polite"></div>
+        <div id="explorer-content"></div>
+      </section>
+
+      <!-- Right Column: Live Editorial Design Studio -->
+      <aside class="studio-pane" id="studio-panel" aria-label="Live design studio inspector">
+        <div class="skeleton-shimmer" style="height:460px;"></div>
+      </aside>
+    </main>
+
+    <footer class="app-footer">
+      <span>Sanzo Wada · <em>A Dictionary of Color Combinations</em>, Vol. 1 (159 pigments, 348 combinations)</span>
+      <span>MIT pigment dataset adapted from Matt DesLauriers &amp; Dain M. Blodorn Kim</span>
+    </footer>
+  </div>
+
+  <!-- Export Modal -->
+  <div class="modal-backdrop" id="export-modal" hidden role="dialog" aria-modal="true" aria-labelledby="export-modal-title">
+    <div class="modal-card reveal-in">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:12px;">
+        <h2 id="export-modal-title" style="margin:0; font-family:var(--font-serif); font-size:1.65rem; font-weight:400;">Export Palette</h2>
+        <button type="button" class="btn btn-ghost btn-sm" data-action="close-export" aria-label="Close export modal">&times; Close</button>
+      </div>
+
+      <div class="discipline-tabs" id="export-format-tabs" role="tablist" style="border-bottom:1px solid var(--border-subtle); padding-bottom:6px;">
+        <button type="button" role="tab" class="discipline-tab" data-action="set-export-fmt" data-export-fmt="css" aria-selected="true">CSS Variables</button>
+        <button type="button" role="tab" class="discipline-tab" data-action="set-export-fmt" data-export-fmt="tailwind" aria-selected="false">Tailwind v4</button>
+        <button type="button" role="tab" class="discipline-tab" data-action="set-export-fmt" data-export-fmt="scss" aria-selected="false">SCSS</button>
+        <button type="button" role="tab" class="discipline-tab" data-action="set-export-fmt" data-export-fmt="json" aria-selected="false">W3C JSON Tokens</button>
+        <button type="button" role="tab" class="discipline-tab" data-action="set-export-fmt" data-export-fmt="print" aria-selected="false">Print / Interior Spec</button>
+      </div>
+
+      <pre class="export-pre"><code id="export-code-pre"></code></pre>
+
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px;">
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button type="button" class="btn btn-primary" data-action="copy-export-code">Copy Code</button>
+          <button type="button" class="btn" data-action="download-export-code">Download File</button>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button type="button" class="btn" data-action="download-svg-card">Download Vector .SVG</button>
+          <button type="button" class="btn btn-accent" data-action="download-ase">Download Adobe .ASE</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./src/main.mjs"></script>
+</body>
+</html>

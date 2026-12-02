@@ -1,0 +1,12 @@
+{
+  "name": "wada-sanzo-studio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Interactive Dictionary of Color Combinations (Sanzo Wada) design studio for web, graphic design, branding, packaging, fashion, and interior color planning.",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "build:exe": "powershell -NoProfile -ExecutionPolicy Bypass -File launcher/build-exe.ps1"
+  }
+}

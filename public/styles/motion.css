@@ -1,0 +1,174 @@
+/* Restrained Editorial Motion — Compositor-Only, Neutral Default, Optional Atmosphere */
+
+@property --aurora-shift {
+  syntax: "<percentage>";
+  initial-value: 0%;
+  inherits: false;
+}
+
+/* Layer 0: Optional Subtle Atmosphere (Off by default for pure color accuracy) */
+.atmosphere-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.atmosphere-aurora {
+  position: absolute;
+  inset: -24%;
+  opacity: 0;
+  transition: opacity 420ms ease;
+  background:
+    radial-gradient(42% 38% at calc(18% + var(--aurora-shift)) 18%, color-mix(in srgb, var(--pal-1) 14%, transparent), transparent 72%),
+    radial-gradient(44% 40% at calc(82% - var(--aurora-shift)) 26%, color-mix(in srgb, var(--pal-2) 13%, transparent), transparent 72%),
+    radial-gradient(46% 42% at 52% calc(86% - var(--aurora-shift)), color-mix(in srgb, var(--pal-3) 12%, transparent), transparent 74%);
+  filter: blur(56px);
+  animation: pigment-drift 20s ease-in-out infinite alternate;
+}
+
+[data-bg="aurora"] .atmosphere-aurora {
+  opacity: 1;
+}
+
+@keyframes pigment-drift {
+  0% {
+    --aurora-shift: -6%;
+    transform: translate3d(-1%, -1%, 0) scale(1);
+  }
+  100% {
+    --aurora-shift: 7%;
+    transform: translate3d(1%, 1%, 0) scale(1.04);
+  }
+}
+
+.atmosphere-spotlight {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 300ms ease;
+  background-image: radial-gradient(var(--dot-color) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.atmosphere-spotlight::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    360px circle at var(--px, 50%) var(--py, 26%),
+    color-mix(in srgb, var(--pal-1) 12%, transparent),
+    transparent 68%
+  );
+}
+
+[data-bg="spotlight"] .atmosphere-spotlight {
+  opacity: 1;
+}
+
+.atmosphere-grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 240ms ease;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.35'/%3E%3C/svg%3E");
+  mix-blend-mode: multiply;
+}
+
+[data-theme="ink"] .atmosphere-grain {
+  mix-blend-mode: overlay;
+}
+
+[data-grain="true"] .atmosphere-grain {
+  opacity: 0.08;
+}
+
+/* Tactile Editorial Plate Hover */
+.glow-surface {
+  position: relative;
+  transition: transform 220ms var(--ease-out-quint), border-color 180ms ease, box-shadow 220ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .glow-surface:hover {
+    transform: translateY(-2px);
+    border-color: var(--border-strong);
+    box-shadow: var(--shadow-md);
+  }
+}
+
+/* GPU Skeleton Shimmer */
+.skeleton-shimmer {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-xs);
+  background: var(--bg-subtle);
+}
+
+.skeleton-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.24), transparent);
+  animation: ws-shimmer 1.3s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes ws-shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* Crisp Editorial Entrance */
+.reveal-in {
+  animation: ws-reveal 260ms var(--ease-out-quint) both;
+}
+
+@keyframes ws-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Checkmark Draw-In Animation */
+.copy-check path {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: ws-draw-check 300ms var(--ease-out-quint) forwards;
+}
+
+@keyframes ws-draw-check {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+button:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+/* Reduced Motion (OS + Calm Toggle) */
+[data-reduced-motion="true"] *,
+[data-reduced-motion="true"] *::before,
+[data-reduced-motion="true"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

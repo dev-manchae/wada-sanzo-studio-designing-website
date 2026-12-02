@@ -1,0 +1,17 @@
+{
+  "name": "Wada Sanzo Studio — Dictionary of Color Combinations",
+  "short_name": "Wada Sanzo",
+  "description": "Interactive design studio built on Sanzo Wada's 159 colors and 348 harmonious combinations for web, branding, packaging, fashion, and interiors.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f8f6f2",
+  "theme_color": "#171614",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
