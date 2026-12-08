@@ -79,6 +79,7 @@ export function createAppController(catalog) {
     grainBtn: document.getElementById("grain-toggle-btn"),
     motionBtn: document.getElementById("motion-toggle-btn"),
     exportModal: document.getElementById("export-modal"),
+    guideModal: document.getElementById("guide-modal"),
     exportCode: document.getElementById("export-code-pre"),
     exportTitle: document.getElementById("export-modal-title"),
     exportTabs: document.getElementById("export-format-tabs"),
@@ -490,6 +491,10 @@ export function createAppController(catalog) {
       els.exportModal.hidden = false;
     } else if (action === "close-export") {
       els.exportModal.hidden = true;
+    } else if (action === "open-guide") {
+      els.guideModal.hidden = false;
+    } else if (action === "close-guide") {
+      els.guideModal.hidden = true;
     } else if (action === "set-export-fmt") {
       state.exportFormat = target.dataset.exportFmt;
       renderExportModal();
@@ -576,14 +581,51 @@ export function createAppController(catalog) {
     applyPrefs();
   });
 
-  // Close modal on backdrop click or Escape
+  // Close modals on backdrop click or Escape + keyboard shortcuts
   els.exportModal.addEventListener("click", (e) => {
     if (e.target === els.exportModal) els.exportModal.hidden = true;
   });
 
+  if (els.guideModal) {
+    els.guideModal.addEventListener("click", (e) => {
+      if (e.target === els.guideModal) els.guideModal.hidden = true;
+    });
+  }
+
   window.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && !els.exportModal.hidden) {
-      els.exportModal.hidden = true;
+    if (e.key === "Escape") {
+      if (!els.exportModal.hidden) els.exportModal.hidden = true;
+      if (els.guideModal && !els.guideModal.hidden) els.guideModal.hidden = true;
+      return;
+    }
+    const tag = (e.target?.tagName || "").toLowerCase();
+    if (tag === "input" || tag === "textarea" || tag === "select" || e.ctrlKey || e.metaKey || e.altKey) {
+      return;
+    }
+    const k = e.key.toLowerCase();
+    if (e.key === "/") {
+      e.preventDefault();
+      els.searchInput?.focus();
+    } else if (e.key === "?") {
+      if (els.guideModal) els.guideModal.hidden = !els.guideModal.hidden;
+    } else if (k === "r") {
+      const pool = filterCombinations(catalog, state);
+      const list = pool.length > 0 ? pool : catalog.combinations;
+      const pick = list[Math.floor(Math.random() * list.length)];
+      selectCombo(pick.id);
+      showToast(`Random pick: Combination No. ${String(pick.id).padStart(3, "0")}`);
+    } else if (k === "s") {
+      const combo = getSelectedCombo();
+      state.roleRotation = (state.roleRotation + 1) % combo.size;
+      renderStudio();
+      showToast("Swapped 60-30-10 color roles");
+    } else if (k === "e") {
+      renderExportModal();
+      els.exportModal.hidden = false;
+    } else if (k === "d") {
+      userState.prefs.theme = userState.prefs.theme === "washi" ? "ink" : "washi";
+      persistUserState();
+      applyPrefs();
     }
   });
 

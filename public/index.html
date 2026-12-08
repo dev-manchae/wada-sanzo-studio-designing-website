@@ -33,18 +33,19 @@
 
       <nav class="segmented" id="primary-nav" role="tablist" aria-label="Primary studio sections">
         <div class="segmented-thumb" aria-hidden="true"></div>
-        <button type="button" role="tab" data-action="set-tab" data-tab="catalog" aria-selected="true">Combinations</button>
-        <button type="button" role="tab" data-action="set-tab" data-tab="pigments" aria-selected="false">159 Pigments</button>
-        <button type="button" role="tab" data-action="set-tab" data-tab="matcher" aria-selected="false">Color &amp; Photo Match</button>
-        <button type="button" role="tab" data-action="set-tab" data-tab="boards" aria-selected="false">My Boards</button>
+        <button type="button" role="tab" data-action="set-tab" data-tab="catalog" aria-selected="true" data-tip="Browse all 348 official Wada Sanzo color combinations">Combinations</button>
+        <button type="button" role="tab" data-action="set-tab" data-tab="pigments" aria-selected="false" data-tip="Explore all 159 traditional pigments and find palettes using each">159 Pigments</button>
+        <button type="button" role="tab" data-action="set-tab" data-tab="matcher" aria-selected="false" data-tip="Match any HEX color or uploaded photo to Sanzo Wada palettes (CIEDE2000)">Color &amp; Photo Match</button>
+        <button type="button" role="tab" data-action="set-tab" data-tab="boards" aria-selected="false" data-tip="Organize starred favorites into named project boards & backup JSON">My Boards</button>
       </nav>
 
       <div class="topbar-controls">
-        <button type="button" class="btn btn-sm btn-ghost" data-action="surprise-me">Random</button>
-        <button type="button" class="btn btn-sm btn-ghost" id="bg-cycle-btn" title="Cycle background: Clean Neutral / Pigment Aurora / Spotlight Grid">BG: Clean</button>
-        <button type="button" class="btn btn-sm btn-ghost" id="grain-toggle-btn" aria-pressed="false" title="Toggle subtle washi paper grain">Grain</button>
-        <button type="button" class="btn btn-sm btn-ghost" id="motion-toggle-btn" aria-pressed="false" title="Reduce motion">Calm</button>
-        <button type="button" class="btn btn-sm" id="theme-toggle-btn" aria-pressed="false">Ink Dark</button>
+        <button type="button" class="btn btn-sm btn-ghost" data-action="surprise-me" data-tip="Jump to a random combination" data-key="R">Random</button>
+        <button type="button" class="btn btn-sm btn-ghost" id="bg-cycle-btn" data-tip="Cycle backdrop: Clean Neutral, Pigment Aurora, or Spotlight Grid">BG: Clean</button>
+        <button type="button" class="btn btn-sm btn-ghost" id="grain-toggle-btn" aria-pressed="false" data-tip="Toggle subtle Japanese washi paper grain texture">Grain</button>
+        <button type="button" class="btn btn-sm btn-ghost" id="motion-toggle-btn" aria-pressed="false" data-tip="Reduce animations and motion effects">Calm</button>
+        <button type="button" class="btn btn-sm" id="theme-toggle-btn" aria-pressed="false" data-tip="Switch between Washi Light and Sumi Ink Dark" data-key="D">Ink Dark</button>
+        <button type="button" class="btn btn-sm btn-ghost" data-action="open-guide" data-tip="Quick tour &amp; keyboard shortcuts" data-key="?" aria-label="Open Quick Guide">?</button>
       </div>
     </header>
 
@@ -99,7 +100,7 @@
                 <option value="id-desc">Reverse</option>
               </select>
 
-              <button type="button" class="btn btn-sm" id="aa-only-btn" aria-pressed="false" title="Filter to palettes containing a WCAG AA 4.5:1 pair">
+              <button type="button" class="btn btn-sm" id="aa-only-btn" aria-pressed="false" data-tip="Show only palettes with at least one WCAG AA (4.5:1) legible text pair">
                 AA+
               </button>
             </div>
@@ -151,6 +152,48 @@
           <button type="button" class="btn" data-action="download-svg-card">Download Vector .SVG</button>
           <button type="button" class="btn btn-accent" data-action="download-ase">Download Adobe .ASE</button>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Guide & Shortcuts Modal -->
+  <div class="modal-backdrop" id="guide-modal" hidden role="dialog" aria-modal="true" aria-labelledby="guide-modal-title">
+    <div class="modal-card reveal-in">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:12px;">
+        <div>
+          <div class="studio-eyebrow" style="margin-bottom:4px;">WADA SANZO STUDIO · QUICK GUIDE</div>
+          <h2 id="guide-modal-title" style="margin:0; font-family:var(--font-serif); font-size:1.85rem; font-weight:400;">How to Use This Studio</h2>
+        </div>
+        <button type="button" class="btn btn-ghost btn-sm" data-action="close-guide" aria-label="Close quick guide">&times; Close</button>
+      </div>
+
+      <div class="guide-grid">
+        <div class="guide-item">
+          <strong>1. Click Any Swatch or Formula</strong>
+          <p>Click a color block to copy its <code>HEX</code>, or click any <code>RGB</code>, <code>CMYK</code>, or <code>oklch</code> line directly to copy it to your clipboard.</p>
+        </div>
+        <div class="guide-item">
+          <strong>2. Test Across 5 Design Disciplines</strong>
+          <p>Switch between <em>Web &amp; UI</em>, <em>Branding &amp; Pack</em>, <em>Fashion</em>, <em>Interior</em>, and <em>Graphic Poster</em>. Click <strong>Swap Roles</strong> to rotate 60-30-10 color balance.</p>
+        </div>
+        <div class="guide-item">
+          <strong>3. Match Any Brand Color or Photo</strong>
+          <p>Open <strong>Color &amp; Photo Match</strong> to pick any HEX or drop an inspiration photo (100% local) and find the perceptually closest Wada Sanzo palettes.</p>
+        </div>
+        <div class="guide-item">
+          <strong>4. Export Production Files</strong>
+          <p>Click <strong>Export / .ASE</strong> for CSS Variables, Tailwind v4, W3C JSON, Print CMYK Specs, Figma-ready vector <code>.SVG</code> cards, or Adobe <code>.ASE</code> swatches.</p>
+        </div>
+      </div>
+
+      <div class="shortcut-row" aria-label="Keyboard shortcuts">
+        <span><kbd>/</kbd> Search</span>
+        <span><kbd>R</kbd> Random palette</span>
+        <span><kbd>S</kbd> Swap 60-30-10 roles</span>
+        <span><kbd>E</kbd> Export modal</span>
+        <span><kbd>D</kbd> Dark / Light</span>
+        <span><kbd>?</kbd> This guide</span>
+        <span><kbd>Esc</kbd> Close modal</span>
       </div>
     </div>
   </div>

@@ -59,12 +59,15 @@ export function renderCatalogCards(combos, { selectedId, favoritesSet, visibleLi
             <span class="card-top-line">
               <span class="combo-num">No. ${String(combo.id).padStart(3, "0")}</span>
               <span class="card-meta-right">
-                ${combo.hasAA ? `<span class="aa-dot" title="Contains WCAG AA contrast pair">AA</span>` : ""}
+                ${combo.hasAA ? `<span class="aa-dot" data-tip="Includes a WCAG AA legible contrast pair">AA</span>` : ""}
                 <span>${combo.size}c</span>
                 ${isFav ? `<span class="fav-star" aria-label="Favorited">&#9733;</span>` : ""}
               </span>
             </span>
-            <span class="card-names">${esc(combo.colors.map((c) => c.name).join(" · "))}</span>
+            <span style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <span class="card-names">${esc(combo.colors.map((c) => c.name).join(" · "))}</span>
+              <span class="card-hover-cue" aria-hidden="true">Inspect &rarr;</span>
+            </span>
           </span>
         </button>
       `;
@@ -349,19 +352,19 @@ export function renderStudioInspector(combo, state, userState) {
             style="background:${esc(dispHex)}; color:${esc(dispInk)};"
             data-action="copy-text"
             data-copy="${esc(c.hex.toUpperCase())}"
-            title="Click to copy ${esc(c.hex.toUpperCase())}"
+            data-tip="Click to copy ${esc(c.name)} (${esc(c.hex.toUpperCase())})"
           >
             <span class="chip-role-pill">${esc(roleLabel)}</span>
             <span class="chip-hex-line">
               <span>${esc(c.hex.toUpperCase())}</span>
-              <span style="font-size:0.7rem; opacity:0.8;">Copy</span>
+              <span class="chip-copy-tag">Copy</span>
             </span>
           </button>
           <div class="inspector-chip-details">
             <span class="chip-name">${esc(c.name)}</span>
-            <button type="button" class="chip-code-btn" data-action="copy-text" data-copy="rgb(${c.rgb.join(", ")})" title="Copy rgb(${c.rgb.join(", ")})">RGB ${c.rgb.join(", ")}</button>
-            <button type="button" class="chip-code-btn" data-action="copy-text" data-copy="cmyk(${c.cmyk.join("%, ")}%)" title="Copy CMYK ${c.cmyk.join("/")}">CMYK ${c.cmyk.join("/")}</button>
-            <button type="button" class="chip-code-btn" data-action="copy-text" data-copy="${esc(c.oklchCss)}" title="Copy ${esc(c.oklchCss)}">${esc(c.oklchCss)}</button>
+            <button type="button" class="chip-code-btn" data-action="copy-text" data-copy="rgb(${c.rgb.join(", ")})" data-tip="Click to copy RGB value">RGB ${c.rgb.join(", ")}</button>
+            <button type="button" class="chip-code-btn" data-action="copy-text" data-copy="cmyk(${c.cmyk.join("%, ")}%)" data-tip="Click to copy print CMYK formula">CMYK ${c.cmyk.join("/")}</button>
+            <button type="button" class="chip-code-btn" data-action="copy-text" data-copy="${esc(c.oklchCss)}" data-tip="Click to copy modern CSS OKLCH">${esc(c.oklchCss)}</button>
           </div>
         </div>
       `;
@@ -369,11 +372,11 @@ export function renderStudioInspector(combo, state, userState) {
     .join("");
 
   const disciplines = [
-    { id: "web", label: "Web & UI" },
-    { id: "branding", label: "Branding & Pack" },
-    { id: "fashion", label: "Fashion & Textile" },
-    { id: "interior", label: "Interior" },
-    { id: "poster", label: "Graphic Poster" }
+    { id: "web", label: "Web & UI", tip: "Preview palette on a modern editorial web interface" },
+    { id: "branding", label: "Branding & Pack", tip: "Preview on rigid packaging, embossed seal, and business card" },
+    { id: "fashion", label: "Fashion & Textile", tip: "Preview on layered garments and woven kasuri textile" },
+    { id: "interior", label: "Interior", tip: "Preview 60-30-10 wall, sofa, rug, and art room balance" },
+    { id: "poster", label: "Graphic Poster", tip: "Preview on a Japanese-Swiss modernist exhibition poster" }
   ];
 
   const noteVal = userState.notes[combo.id] || "";
@@ -385,13 +388,13 @@ export function renderStudioInspector(combo, state, userState) {
         <h2 class="studio-title">Combination No. ${String(combo.id).padStart(3, "0")}</h2>
       </div>
       <div class="studio-actions">
-        <button type="button" class="btn btn-sm" data-action="toggle-favorite" aria-pressed="${isFav}">
+        <button type="button" class="btn btn-sm" data-action="toggle-favorite" aria-pressed="${isFav}" data-tip="Save or remove from your starred Favorites">
           ${isFav ? "&#9733; Saved" : "&#9734; Save"}
         </button>
-        <button type="button" class="btn btn-sm" data-action="rotate-roles" title="Cycle 60-30-10 color role assignments">
+        <button type="button" class="btn btn-sm" data-action="rotate-roles" data-tip="Cycle 60% Field / 30% Mass / 10% Accent roles" data-key="S">
           Swap Roles
         </button>
-        <button type="button" class="btn btn-primary btn-sm" data-action="open-export">
+        <button type="button" class="btn btn-primary btn-sm" data-action="open-export" data-tip="Export CSS, Tailwind, JSON, Vector .SVG, or Adobe .ASE" data-key="E">
           Export / .ASE
         </button>
       </div>
@@ -410,6 +413,7 @@ export function renderStudioInspector(combo, state, userState) {
               class="discipline-tab"
               data-action="set-discipline"
               data-discipline="${d.id}"
+              data-tip="${esc(d.tip)}"
               aria-selected="${state.discipline === d.id}"
             >${d.label}</button>
           `
@@ -417,7 +421,7 @@ export function renderStudioInspector(combo, state, userState) {
           .join("")}
       </div>
 
-      <select class="select-control" id="cvd-select" aria-label="Color vision simulation">
+      <select class="select-control" id="cvd-select" aria-label="Color vision simulation" data-tip="Simulate color-vision deficiency across swatches &amp; mockups">
         <option value="normal" ${state.cvdMode === "normal" ? "selected" : ""}>Vision: Normal</option>
         <option value="protanopia" ${state.cvdMode === "protanopia" ? "selected" : ""}>Sim: Protanopia</option>
         <option value="deuteranopia" ${state.cvdMode === "deuteranopia" ? "selected" : ""}>Sim: Deuteranopia</option>

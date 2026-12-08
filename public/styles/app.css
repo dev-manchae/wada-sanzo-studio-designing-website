@@ -182,12 +182,16 @@ pre,
   font-size: 0.88rem;
   font-weight: 500;
   cursor: pointer;
-  transition: border-color 160ms ease, background 160ms ease, color 160ms ease, transform 120ms ease;
+  transition: border-color 160ms ease, background 160ms ease, color 160ms ease, box-shadow 180ms ease, transform 160ms var(--ease-out-quint);
 }
 
-.btn:hover {
-  border-color: var(--border-strong);
-  background: var(--bg-hover);
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover {
+    border-color: var(--border-strong);
+    background: var(--bg-hover);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-sm);
+  }
 }
 
 .btn-primary {
@@ -196,9 +200,14 @@ pre,
   border-color: var(--text-primary);
 }
 
-.btn-primary:hover {
-  background: var(--text-primary);
-  opacity: 0.88;
+@media (hover: hover) and (pointer: fine) {
+  .btn-primary:hover {
+    background: var(--text-primary);
+    color: var(--bg-canvas);
+    border-color: var(--text-primary);
+    opacity: 0.9;
+    box-shadow: var(--shadow-md);
+  }
 }
 
 .btn-accent {
@@ -207,9 +216,14 @@ pre,
   border-color: var(--accent);
 }
 
-.btn-accent:hover {
-  background: var(--accent);
-  opacity: 0.9;
+@media (hover: hover) and (pointer: fine) {
+  .btn-accent:hover {
+    background: var(--accent);
+    color: #ffffff;
+    border-color: var(--accent);
+    opacity: 0.92;
+    box-shadow: var(--shadow-md);
+  }
 }
 
 .btn-ghost {
@@ -218,10 +232,13 @@ pre,
   color: var(--text-secondary);
 }
 
-.btn-ghost:hover {
-  background: var(--bg-subtle);
-  border-color: transparent;
-  color: var(--text-primary);
+@media (hover: hover) and (pointer: fine) {
+  .btn-ghost:hover {
+    background: var(--bg-hover);
+    border-color: var(--border-subtle);
+    color: var(--text-primary);
+    box-shadow: none;
+  }
 }
 
 .btn[aria-pressed="true"] {
@@ -509,6 +526,72 @@ pre,
   text-overflow: ellipsis;
 }
 
+.card-hover-cue {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--accent);
+  opacity: 0;
+  transform: translateX(-4px);
+  transition: opacity 160ms ease, transform 180ms var(--ease-out-quint);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .palette-card:hover .card-hover-cue {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Quick Guide Modal Grid */
+.guide-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+}
+
+.guide-item {
+  padding: 14px;
+  border-radius: var(--radius-xs);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  display: grid;
+  gap: 5px;
+}
+
+.guide-item strong {
+  font-size: 0.9rem;
+}
+
+.guide-item p {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+.shortcut-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-subtle);
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+.shortcut-row kbd {
+  display: inline-block;
+  min-width: 22px;
+  text-align: center;
+  padding: 2px 6px;
+  margin-right: 6px;
+  border-radius: 3px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-elevated);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--text-primary);
+}
+
 /* 159 Pigments Archival Wall */
 .pigment-grid {
   display: grid;
@@ -707,6 +790,27 @@ pre,
   border: 0;
   width: 100%;
   text-align: left;
+  transition: filter 180ms ease;
+}
+
+.chip-copy-tag {
+  font-size: 0.72rem;
+  padding: 2px 7px;
+  border-radius: var(--radius-xs);
+  background: rgba(0, 0, 0, 0.16);
+  opacity: 0.78;
+  transition: opacity 160ms ease, background 160ms ease, transform 160ms var(--ease-out-quint);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .inspector-chip-color:hover {
+    filter: brightness(1.04);
+  }
+  .inspector-chip-color:hover .chip-copy-tag {
+    opacity: 1;
+    background: rgba(0, 0, 0, 0.34);
+    transform: translateY(-1px);
+  }
 }
 
 .chip-role-pill {
@@ -734,7 +838,7 @@ pre,
 .inspector-chip-details {
   padding: 11px 10px 13px;
   display: grid;
-  gap: 4px;
+  gap: 3px;
 }
 
 .chip-name {
@@ -742,13 +846,15 @@ pre,
   font-size: 0.92rem;
   line-height: 1.25;
   margin-bottom: 3px;
+  padding: 0 3px;
 }
 
 .chip-code-btn {
   appearance: none;
   border: 0;
   background: transparent;
-  padding: 2px 0;
+  padding: 3px 4px;
+  border-radius: var(--radius-xs);
   text-align: left;
   font-family: var(--font-mono);
   font-size: 0.7rem;
@@ -758,9 +864,11 @@ pre,
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  transition: background 140ms ease, color 140ms ease;
 }
 
 .chip-code-btn:hover {
+  background: var(--bg-hover);
   color: var(--text-primary);
 }
 
