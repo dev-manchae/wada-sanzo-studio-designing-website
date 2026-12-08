@@ -1,5 +1,8 @@
 # Wada Sanzo Studio (*Haishoku Sōkan* · 配色総鑑)
 
+> **Quick Download (Windows Standalone App):** [**Download `WadaSanzoStudio.exe` (365 KB — Zero Install, Runs Offline)**](./WadaSanzoStudio.exe?raw=1)  
+> *Or run as a website locally (`npm start` → `http://127.0.0.1:4321`) or via GitHub Pages (`.github/workflows/pages.yml`).*
+
 An interactive **website, PWA, and Windows desktop application** built around Sanzo Wada's classic *A Dictionary of Color Combinations* (1933–1934)—all **159 traditional pigments** and **348 harmonious combinations**—designed for **web & UI design, graphic design, branding, packaging, fashion, and interior color planning**.
 
 Built using every layer of your `fullstack-architect` customization bundle (UI/UX Design Engineering, Creative Motion Lab, Code Quality & TDD, Data Structures & Perceptual Math, MVC Clean Architecture, and OWASP Security).
