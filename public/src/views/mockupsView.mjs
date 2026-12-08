@@ -273,11 +273,16 @@ function renderGraphicPosterMockup(combo, roles) {
         <circle cx="242" cy="102" r="24" fill="${s}" />
 
         <!-- Swiss/Japanese Exhibition Typography -->
-        <text x="358" y="66" font-family="Consolas, monospace" font-size="11" letter-spacing="2" fill="${ink}" fill-opacity="0.68">TOKYO · 1933 — EDITION #${combo.id}</text>
-        <text x="358" y="122" font-family="Georgia, serif" font-size="36" font-weight="700" fill="${ink}">Haishoku</text>
-        <text x="358" y="162" font-family="Georgia, serif" font-size="36" font-weight="700" fill="${acc}">Sōkan</text>
-        <line x1="358" y1="184" x2="604" y2="184" stroke="${ink}" stroke-opacity="0.22" stroke-width="1.5" />
-        <text x="358" y="212" font-family="system-ui, sans-serif" font-size="12" fill="${ink}" fill-opacity="0.82">${esc(combo.colors.map((c) => c.name).join(" · "))}</text>
+        <text x="358" y="62" font-family="JetBrains Mono, Consolas, monospace" font-size="11" letter-spacing="1.8" fill="${ink}" fill-opacity="0.7">TOKYO · 1933 — EDITION #${combo.id}</text>
+        <text x="358" y="116" font-family="Instrument Serif, Georgia, serif" font-size="44" font-weight="400" fill="${ink}">Haishoku</text>
+        <text x="358" y="156" font-family="Instrument Serif, Georgia, serif" font-size="44" font-weight="400" fill="${acc}">Sōkan</text>
+        <line x1="358" y1="174" x2="604" y2="174" stroke="${ink}" stroke-opacity="0.22" stroke-width="1.5" />
+        ${combo.colors
+          .map(
+            (c, idx) =>
+              `<text x="358" y="${196 + idx * 17}" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="${ink}" fill-opacity="0.84">${esc(c.name)}</text>`
+          )
+          .join("")}
 
         <!-- Vertical Hanko Stamp Seal -->
         <rect x="556" y="246" width="44" height="84" rx="6" fill="none" stroke="${acc}" stroke-width="2.5" />

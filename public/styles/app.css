@@ -17,7 +17,7 @@ body {
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
-  overflow-x: hidden;
+  overflow-x: clip;
   transition: background 220ms ease, color 220ms ease;
 }
 
@@ -265,10 +265,10 @@ pre,
 }
 
 .studio-pane {
-  padding: 36px 42px 72px;
+  padding: 28px 38px 44px;
   position: sticky;
   top: 76px;
-  max-height: calc(100vh - 76px);
+  height: calc(100vh - 76px);
   overflow-y: auto;
 }
 
@@ -276,7 +276,7 @@ pre,
   .studio-pane {
     padding: 24px 24px 48px;
     position: static;
-    max-height: none;
+    height: auto;
     overflow-y: visible;
   }
 }
@@ -732,14 +732,14 @@ pre,
 }
 
 .inspector-chip-details {
-  padding: 12px 13px 14px;
+  padding: 11px 10px 13px;
   display: grid;
   gap: 4px;
 }
 
 .chip-name {
   font-weight: 600;
-  font-size: 0.94rem;
+  font-size: 0.92rem;
   line-height: 1.25;
   margin-bottom: 3px;
 }
@@ -751,7 +751,8 @@ pre,
   padding: 2px 0;
   text-align: left;
   font-family: var(--font-mono);
-  font-size: 0.74rem;
+  font-size: 0.7rem;
+  letter-spacing: -0.025em;
   color: var(--text-muted);
   cursor: pointer;
   white-space: nowrap;
@@ -810,9 +811,8 @@ pre,
   border-radius: var(--radius-xs);
   border: 1px solid var(--border-subtle);
   overflow: hidden;
-  min-height: 330px;
   background: var(--bg-elevated);
-  margin-bottom: 28px;
+  margin-bottom: 24px;
 }
 
 /* 1. Editorial Web UI Mockup */
